@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Артем, с днем рождения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player" defer></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="hero">
+    <div class="intro-screen" id="intro-screen">
+      <button class="intro-screen__button" id="start-button" type="button">
+        <span class="intro-screen__label">Play</span>
+        <span class="intro-screen__hint">Нажми, чтобы открыть поздравление</span>
+      </button>
+    </div>
+
+    <div class="hero__video-wrap" aria-hidden="true">
+      <mux-player
+        id="bg-video"
+        class="hero__video"
+        playback-id="izyHi6uFYJMYL8wOWvhHNBZ7HERsoNB00sS02z5iwnJvI"
+        stream-type="on-demand"
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></mux-player>
+    </div>
+    <div class="hero__overlay"></div>
+
+    <section class="hero__card">
+      <h1><span>С днем</span><span>рождения</span></h1>
+      <p class="hero__text">
+        Пусть в жизни будет побольше сильных моментов, от которых реально кайфуешь:
+        верные люди рядом, спокойная голова, крепкое здоровье и чувство, что ты идешь
+        по своей дороге. Без лишнего шума, но с настоящим вкусом к жизни.
+      </p>
+      <p class="hero__text hero__text--accent">
+        Желаю тебе по жизни быть таким же храбрым, как Артем из Metro, уверенно идти
+        вперед через любой мрак, и, брат, больше не блевать на котов. Новый год жизни
+        пусть будет мощнее, увереннее и счастливее.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      const player = document.getElementById("bg-video");
+      const introScreen = document.getElementById("intro-screen");
+      const startButton = document.getElementById("start-button");
+      if (!player) return;
+
+      const playWithSound = function () {
+        player.muted = false;
+        player.defaultMuted = false;
+        player.volume = 1;
+
+        const playAttempt = player.play?.();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+          playAttempt.catch(function () {});
+        }
+      };
+
+      const openExperience = function () {
+        document.body.classList.add("experience-started");
+        introScreen?.classList.add("intro-screen--hidden");
+        playWithSound();
+      };
+
+      startButton?.addEventListener("click", openExperience);
+    });
+  </script>
+</body>
+</html>

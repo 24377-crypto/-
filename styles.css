@@ -1,0 +1,184 @@
+:root {
+  --bg: #0c0d10;
+  --text: #f3efe9;
+  --muted: rgba(243, 239, 233, 0.82);
+  --accent: #f0b46a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body:not(.experience-started) {
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  align-items: start;
+  padding: 48px 28px 24px;
+  overflow: hidden;
+  background: #050607;
+}
+
+.intro-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, rgba(240, 180, 106, 0.08), transparent 24%),
+    #020202;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.intro-screen--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-screen__button {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding: 26px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.intro-screen__button:hover {
+  transform: scale(1.03);
+  border-color: rgba(240, 180, 106, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.intro-screen__label {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.intro-screen__hint {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.hero__video-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 177.78vh;
+  min-width: 100%;
+  height: 56.25vw;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 0;
+  --controls: none;
+  --center-controls: none;
+  --media-object-size: cover;
+  --media-object-position: center;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 14%, rgba(255, 205, 131, 0.1), transparent 22%),
+    linear-gradient(180deg, rgba(4, 5, 7, 0.42), rgba(4, 5, 7, 0.72)),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.38));
+}
+
+.hero__card {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  padding: 0;
+  margin-top: min(6vh, 48px);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+body.experience-started .hero__card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(3.6rem, 9vw, 7rem);
+  line-height: 0.88;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+h1 span {
+  display: block;
+}
+
+h1 span:last-child {
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(240, 180, 106, 0.18);
+}
+
+.hero__text {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(1rem, 2.1vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--muted);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.hero__text + .hero__text {
+  margin-top: 18px;
+}
+
+.hero__text--accent {
+  color: var(--text);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 36px 18px 24px;
+  }
+
+  .hero__card {
+    margin-top: 12px;
+  }
+}
